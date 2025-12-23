@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Gallery</h2>
+<div class="gallery">
+    {% for person, images in persons.items() %}
+    <div class="person-card">
+        <h4>{{ person }}</h4>
+        <div class="images">
+            {% for img in images %}
+            <a href="{{ url_for('static', filename=img.split('static/')[-1]) }}" target="_blank">
+                <img src="{{ url_for('static', filename=img.split('static/')[-1]) }}" width="100">
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

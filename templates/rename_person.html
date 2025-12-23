@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Rename {{ person_name }}</h2>
+<form method="POST">
+    <input type="text" name="new_name" placeholder="Enter new name" required>
+    <button type="submit">Rename</button>
+</form>
+<a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Dashboard</h2>
+
+<h3>Upload Images</h3>
+<form method="POST" enctype="multipart/form-data">
+    {{ form.hidden_tag() }}
+    {{ form.photos.label }} {{ form.photos() }}
+    {{ form.submit() }}
+</form>
+
+<h3>Your Persons</h3>
+<div class="gallery">
+    {% for person, images in persons.items() %}
+    <div class="person-card">
+        <h4>{{ person }}</h4>
+        <a href="{{ url_for('rename_person', person_name=person) }}">Rename</a> |
+        <a href="{{ url_for('download_person', person_name=person) }}">Download ZIP</a>
+        <div class="images">
+            {% for img in images %}
+            <a href="{{ url_for('static', filename=img.split('static/')[-1]) }}" target="_blank">
+                <img src="{{ url_for('static', filename=img.split('static/')[-1]) }}" width="100">
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
